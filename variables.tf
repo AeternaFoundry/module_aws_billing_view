@@ -17,6 +17,10 @@ Optional:
         - time_range (optional, block):
             - begin_date_inclusive (required)
             - end_date_inclusive (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -38,6 +42,11 @@ EOT
         end_date_inclusive   = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
